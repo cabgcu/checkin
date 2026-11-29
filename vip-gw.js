@@ -1,6 +1,6 @@
 // vip-gw.js: replaces the direct Supabase client for the VIP check-in pages. Every call goes to the vip-gateway Edge Function.
 (function () {
-  var GW = 'https://csutspaxezmjbqynpprt.supabase.co/functions/v1/vip-gateway';
+  var GW = 'https://db.cabgcu.com/api/vip/gateway';
   var KEY = 'sb_publishable_i76vLYFHz3RJXDsV_HwBzA_5db5M9bG';
   var TK = 'vipAdminToken';
   function readTok() {
@@ -73,13 +73,14 @@
   var storage = { from: function (bucket) { return {
     upload: async function (path, file, opts) {
       var u = await call({ action: 'uploadUrl', path: path });
-      if (!u.ok || !u.json || !u.json.signedUrl) return { data: null, error: { message: (u.json && u.json.error) || 'upload not allowed' } };
-      var fd = new FormData(); fd.append('cacheControl', '3600'); fd.append('', file);
-      var pr = await fetch(u.json.signedUrl, { method: 'PUT', body: fd, headers: { 'x-upsert': 'true' } });
-      if (!pr.ok) return { data: null, error: { message: 'upload failed (' + pr.status + ')' } };
+      if (!u.ok || !u.json || !u.json.uploadToken) return { data: null, error: { message: (u.json && u.json.error) || 'upload not allowed' } };
+      var b64 = await new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1] || ''); }; fr.onerror = rej; fr.readAsDataURL(file); });
+      var pr = await fetch(u.json.uploadUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: u.json.uploadToken, base64: b64 }) });
+      var pj = null; try { pj = await pr.json(); } catch (e) {}
+      if (!pr.ok || !pj || !pj.ok) return { data: null, error: { message: 'upload failed (' + pr.status + ')' } };
       return { data: { path: path }, error: null };
     },
-    getPublicUrl: function (path) { return { data: { publicUrl: 'https://csutspaxezmjbqynpprt.supabase.co/storage/v1/object/public/vip-banners/' + path } }; },
+    getPublicUrl: function (path) { return { data: { publicUrl: 'https://db.cabgcu.com/vip-banners/' + path } }; },
     remove: async function (paths) { var r = await call({ action: 'storageRemove', paths: paths }); return { data: null, error: r.ok ? null : { message: 'HTTP ' + r.status } }; }
   }; } };
   // realtime replacement: poll a cheap change hash while the tab is visible
