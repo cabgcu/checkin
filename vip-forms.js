@@ -165,7 +165,7 @@ function vipEmailEscape(str) {
 }
 
 function vipEmailButtonHtml(label, url) {
-    return `<a href="${url}" target="_blank" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:9999px;font-family:sans-serif;">${label}</a>`;
+    return `<a href="${url}" target="_blank" style="display:inline-block;background:#6c3bf5;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:9999px;font-family:sans-serif;">${label}</a>`;
 }
 
 // Fill {{VAR}} tokens; vars = { FIRST, LAST, EVENT, GROUP, COUNT, ... }. Unknown tokens are left as typed.
@@ -177,7 +177,7 @@ function vipFillVars(str, vars) {
 function vipEmailBodyHtml(text) {
     let h = vipEmailEscape(text || '');
     h = h.replace(VIP_EMAIL_BUTTON_RE, (m, label, url) => vipEmailButtonHtml(label.trim(), url));
-    h = h.replace(VIP_EMAIL_LINK_RE, (m, label, url) => `<a href="${url}" target="_blank" style="color:#2563eb;text-decoration:underline;">${label}</a>`);
+    h = h.replace(VIP_EMAIL_LINK_RE, (m, label, url) => `<a href="${url}" target="_blank" style="color:#6c3bf5;text-decoration:underline;">${label}</a>`);
     h = h.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
     return h.replace(/\n/g, '<br>');
 }
@@ -241,7 +241,7 @@ function vipConfirmEmail({ eventName, formLabel, host, guests = [], canEdit, lin
             ${bannerRow}
             <tr><td align="center" style="padding:36px 24px 8px;"><h1 style="margin:0;font-size:22px;font-weight:800;color:#000;text-transform:uppercase;letter-spacing:1px;">You're registered</h1></td></tr>
             <tr><td style="padding:16px 30px 8px;font-size:16px;color:#000;line-height:1.6;">${bodyHtml}</td></tr>
-            <tr><td align="center" style="padding:16px 30px 36px;"><a href="${vipEmailEscape(link)}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:9999px;">${canEdit ? 'Edit your registration' : 'View registration page'}</a></td></tr>
+            <tr><td align="center" style="padding:16px 30px 36px;"><a href="${vipEmailEscape(link)}" style="display:inline-block;background:#6c3bf5;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:9999px;">${canEdit ? 'Edit your registration' : 'View registration page'}</a></td></tr>
             <tr><td align="center" style="padding:24px 20px;border-top:1px solid #f0f0f0;font-size:11px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:1px;">&copy; ${new Date().getFullYear()} Canyon Activities Board</td></tr>
         </table></td></tr></table></body></html>`;
     return { subject, html, text };

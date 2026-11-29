@@ -98,7 +98,7 @@
         .stock { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 12px 16px; background: var(--inset-bg); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
         .stock b { font-size: 18px; }
         .stock.low b { color: var(--warning-text); }
-        .hold { display: none; margin-top: 12px; padding: 10px 16px; border-radius: 14px; background: rgba(139, 92, 246, 0.1); color: #c4b5fd; font-size: 13px; line-height: 1.5; }
+        .hold { display: none; margin-top: 12px; padding: 10px 16px; border-radius: 14px; background: rgba(124, 77, 255, 0.1); color: #c4b5fd; font-size: 13px; line-height: 1.5; }
         .hold.on { display: block; }
         .hold.urgent { background: var(--warning-bg); color: var(--warning-text); }
 
@@ -135,7 +135,7 @@
         .guest-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
         .guest-head strong { font-size: 14px; }
         .guest .grid { gap: 12px; margin-top: 0; }
-        .link { background: none; border: none; color: #60a5fa; font: 500 14px var(--font); cursor: pointer; padding: 0; }
+        .link { background: none; border: none; color: #b69cff; font: 500 14px var(--font); cursor: pointer; padding: 0; }
         .link.danger { color: var(--danger-text); }
         .ticket .who { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
         .error { color: var(--danger-text); font-size: 14px; margin-top: 14px; min-height: 1px; }
@@ -633,10 +633,10 @@
         const W = 1080, H = 1620, count = shownTickets.length;
         const c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#131316'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#020106'; ctx.fillRect(0, 0, W, H);
         // header
         const grad = ctx.createLinearGradient(0, 0, W, 0);
-        grad.addColorStop(0, '#7c3aed'); grad.addColorStop(1, '#2563eb');
+        grad.addColorStop(0, '#381b9e'); grad.addColorStop(1, '#6d3df0');
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 300);
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
         ctx.font = '600 34px Inter, -apple-system, system-ui, sans-serif';
